@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarjeta de Cumpleaños · Norelis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/card.css" />
+</head>
+<body>
+  <header class="card-toolbar no-print">
+    <a href="index.html" class="back-link">← Volver a la página</a>
+
+    <div class="mode-switch" role="tablist" aria-label="Formato de la tarjeta">
+      <button id="tab-postal" class="mode-btn active" type="button" role="tab" aria-selected="true">
+        Postal Digital (WhatsApp)
+      </button>
+      <button id="tab-foldable" class="mode-btn" type="button" role="tab" aria-selected="false">
+        Tarjeta Plegable (Imprimir / PDF)
+      </button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button id="download-png-btn" class="action-btn primary" type="button">
+        Descargar PNG
+      </button>
+      <button id="print-pdf-btn" class="action-btn secondary" type="button">
+        Imprimir / PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="card-workspace">
+    <!-- MODO 1: POSTAL DIGITAL (Ideal para guardar en celular o enviar por WhatsApp) -->
+    <section id="view-postal" class="card-view active" aria-label="Vista postal digital">
+      <article class="postal-card" id="postal-card-preview">
+        <img class="postal-bg" src="assets/card-botanical-frame.jpg" alt="" aria-hidden="true" />
+        <div class="postal-safe-area">
+          <span class="card-badge" id="p-badge"></span>
+          <h1 class="postal-title">
+            <span id="p-title"></span>
+            <em id="p-name"></em>
+          </h1>
+          <div class="postal-divider" aria-hidden="true"><span>✦</span></div>
+          <div class="postal-body" id="p-body"></div>
+          <p class="postal-quote" id="p-quote"></p>
+          <div class="postal-signature">
+            <span class="sign-off" id="p-signoff"></span>
+            <span class="sign-name" id="p-signature"></span>
+          </div>
+        </div>
+      </article>
+      <p class="helper-note no-print">
+        Usa <strong>Descargar PNG</strong> para guardar esta postal en alta resolución lista para enviar por WhatsApp.
+      </p>
+    </section>
+
+    <!-- MODO 2: TARJETA PLEGABLE IMPRIMIBLE (Hoja horizontal doblada a la mitad) -->
+    <section id="view-foldable" class="card-view" aria-label="Vista tarjeta plegable imprimible">
+      <div class="foldable-sheet">
+        <!-- Mitad Izquierda: Interior con mensaje -->
+        <div class="fold-panel fold-inside">
+          <div class="inside-border">
+            <p class="inside-eyebrow" id="f-date"></p>
+            <h2 class="inside-greeting" id="f-greeting"></h2>
+            <div class="inside-body" id="f-body"></div>
+            <p class="inside-quote" id="f-quote"></p>
+            <div class="inside-signature">
+              <span class="sign-off" id="f-signoff"></span>
+              <span class="sign-name" id="f-signature"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fold-crease" aria-hidden="true">
+          <span>Línea de doblez</span>
+        </div>
+
+        <!-- Mitad Derecha: Portada exterior -->
+        <div class="fold-panel fold-cover">
+          <img class="cover-bg" src="assets/card-botanical-frame.jpg" alt="" aria-hidden="true" />
+          <div class="cover-safe-area">
+            <span class="card-badge" id="f-badge"></span>
+            <h1 class="cover-title">
+              <span id="f-title"></span>
+              <em id="f-name"></em>
+            </h1>
+            <div class="postal-divider" aria-hidden="true"><span>✦</span></div>
+            <p class="cover-subtitle" id="f-subtitle"></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="helper-note no-print">
+        Usa <strong>Imprimir / PDF</strong> en orientación horizontal (hoja Carta o A4, papel opalina o cartulina crema) y dobla suavemente por el centro.
+      </p>
+    </section>
+
+    <p id="export-status" class="export-status no-print" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/card-export.js"></script>
+</body>
+</html>

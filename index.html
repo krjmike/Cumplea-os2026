@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños, Norelis · 5 de diciembre</title>
+  <meta name="description" content="Un pequeño archivo vivo y regalo de cumpleaños para Norelis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body class="locked">
+  <!-- ACTO I: RITUAL DE LA VELA (GOBLIN) -->
+  <div id="candle-overlay" class="candle-overlay" role="dialog" aria-modal="true" aria-label="Ritual de la vela de cumpleaños">
+    <canvas id="candle-sparks" class="candle-sparks" aria-hidden="true"></canvas>
+
+    <div class="candle-inner">
+      <p class="eyebrow light" id="candle-eyebrow"></p>
+      <h1 class="candle-title" id="candle-title"></h1>
+      <p class="candle-subtitle" id="candle-subtitle"></p>
+
+      <div class="candle-stage">
+        <button id="candle-trigger" class="candle-button" type="button" aria-label="Soplar la vela y pedir un deseo">
+          <span class="candle-halo" aria-hidden="true"></span>
+          <span class="candle-smoke" id="candle-smoke" aria-hidden="true"></span>
+          <span class="candle-flame" id="candle-flame" aria-hidden="true">
+            <span class="flame-inner"></span>
+          </span>
+          <span class="candle-wick" aria-hidden="true"></span>
+          <span class="candle-wax" aria-hidden="true">
+            <span class="wax-drip"></span>
+          </span>
+          <span class="candle-holder" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <p class="candle-hint" id="candle-hint"></p>
+      <p class="candle-wish-msg" id="candle-wish-msg" aria-live="polite"></p>
+
+      <button id="skip-intro-btn" class="text-ghost-btn" type="button"></button>
+    </div>
+
+    <!-- Puerta Roja de transición (Goblin) -->
+    <div id="red-door-portal" class="red-door-portal" aria-hidden="true">
+      <div class="door-frame">
+        <div class="door-panel door-left">
+          <div class="door-molding"></div>
+          <div class="door-molding lower"></div>
+          <div class="door-knob"></div>
+        </div>
+        <div class="door-light"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANVAS INTERACTIVO DE HOJAS DE ARCE Y LUCIÉRNAGAS -->
+  <canvas id="maple-canvas" class="maple-canvas" aria-hidden="true"></canvas>
+
+  <!-- BARRA FLOTANTE SUPERIOR -->
+  <header class="floating-bar" id="floating-bar">
+    <div class="bar-pill leaf-counter" id="leaf-counter" title="Hojas de arce atrapadas">
+      <span class="leaf-dot" aria-hidden="true">🍁</span>
+      <span id="leaf-count-text">0 / 13 deseos</span>
+    </div>
+    <button id="audio-toggle" class="bar-pill audio-btn" type="button" aria-pressed="false" aria-label="Activar o silenciar música suave">
+      <span class="audio-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span id="audio-label">Música</span>
+    </button>
+  </header>
+
+  <!-- TOAST DE SUSURRO AL ATRAPAR UNA HOJA DE ARCE -->
+  <div id="whisper-toast" class="whisper-toast" role="status" aria-live="polite" hidden>
+    <div class="whisper-card">
+      <span class="whisper-tag">🍁 Deseo atrapado</span>
+      <p id="whisper-text"></p>
+      <button id="whisper-close" class="whisper-close" type="button" aria-label="Cerrar mensaje">✕</button>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="main-experience" class="main-experience">
+    <!-- ACTO II: LA PUERTA ROJA Y EL PUEBLITO DORADO -->
+    <section class="section hero-section" id="inicio">
+      <div class="container">
+        <div class="hero-header reveal">
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h1 class="display-title" id="hero-title"></h1>
+          <p class="lead-text" id="hero-lead"></p>
+        </div>
+
+        <figure class="framed-artwork hero-artwork reveal">
+          <div class="frame-inner">
+            <img src="assets/red-door-town.jpg" alt="Una puerta roja entreabierta hacia un pueblito empedrado al atardecer con hojas de arce cayendo" loading="eager" />
+          </div>
+          <figcaption class="artwork-caption">
+            <span>La Puerta Roja · Hora Dorada</span>
+            <button id="catch-leaf-btn" class="mini-action-btn" type="button">🍁 Atrapar una hoja</button>
+          </figcaption>
+        </figure>
+
+        <blockquote class="goblin-quote reveal">
+          <p id="hero-quote"></p>
+          <cite id="hero-quote-cite"></cite>
+        </blockquote>
+
+        <p class="interactive-tip reveal" id="hero-leaf-prompt"></p>
+      </div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- ACTO III: FICHA DE PATRIMONIO VIVO -->
+    <section class="section heritage-section" id="patrimonio">
+      <div class="container">
+        <article class="archive-sheet reveal">
+          <div class="archive-top">
+            <span class="archive-badge" id="heritage-badge"></span>
+            <span class="archive-code" id="heritage-code"></span>
+          </div>
+
+          <div class="archive-heading">
+            <h2 class="section-title" id="heritage-title"></h2>
+            <p class="archive-subtitle" id="heritage-subtitle"></p>
+            <p class="archive-intro" id="heritage-intro"></p>
+          </div>
+
+          <div class="archive-meta-grid" id="heritage-fields"></div>
+
+          <figure class="framed-artwork panorama-artwork">
+            <div class="frame-inner">
+              <img src="assets/landscape-pueblito.jpg" alt="Paisaje ilustrado de un pueblito histórico entre montañas verdes y un campo de girasoles al atardecer" loading="lazy" />
+            </div>
+            <figcaption class="artwork-caption">
+              <span>Lámina I · Pueblito entre montañas y girasoles</span>
+              <span class="caption-year">Archivo 2026</span>
+            </figcaption>
+          </figure>
+
+          <div class="traits-grid" id="heritage-traits"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACTO IV: RELICARIO DE GIRASOLES ETERNOS -->
+    <section class="section sunflower-section" id="girasoles">
+      <div class="container">
+        <div class="sunflower-layout">
+          <div class="sunflower-copy reveal">
+            <p class="eyebrow gold" id="sunflower-eyebrow"></p>
+            <h2 class="section-title light" id="sunflower-title"></h2>
+            <p class="sunflower-desc" id="sunflower-desc"></p>
+
+            <div class="sunflower-note-box">
+              <div class="note-ornament" aria-hidden="true">
+                <span>🌻</span>
+                <span id="sunflower-note-counter" class="note-counter"></span>
+              </div>
+              <p id="sunflower-note" class="sunflower-note-text"></p>
+            </div>
+
+            <button id="sunflower-next-btn" class="gold-outline-btn" type="button">
+              Encender otro pensamiento ✨
+            </button>
+          </div>
+
+          <div class="sunflower-stage reveal" id="sunflower-stage" role="button" tabindex="0" aria-label="Tocar el jardín a cielo abierto de girasoles y violetas para soltar luciérnagas y pétalos">
+            <div class="cloche-frame">
+              <img src="assets/eternal-sunflower.jpg" alt="Jardín libre al atardecer con girasoles luminosos, violetas silvestres, flores blancas de trigo sarraceno, hojas de arce y luciérnagas bajo un cielo abierto" loading="lazy" />
+              <div class="sparkle-layer" id="sunflower-sparkles" aria-hidden="true"></div>
+            </div>
+            <span class="sunflower-hint" id="sunflower-hint"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTO V: PASAPORTE DE MIMOS SIN PRISA -->
+    <section class="section passport-section" id="mimos">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <p class="eyebrow" id="passport-eyebrow"></p>
+          <h2 class="section-title" id="passport-title"></h2>
+          <p class="lead-text" id="passport-subtitle"></p>
+        </div>
+
+        <div class="tickets-grid" id="tickets-grid"></div>
+
+        <p class="passport-footnote reveal" id="passport-counter"></p>
+      </div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- ACTO VI: EL SOBRE CON SELLO DE LACRE Y CARTA -->
+    <section class="section letter-section" id="carta">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <p class="eyebrow" id="letter-eyebrow"></p>
+          <h2 class="section-title" id="letter-title"></h2>
+        </div>
+
+        <div class="envelope-wrapper reveal">
+          <!-- Sobre cerrado / animado -->
+          <div class="envelope-stage" id="envelope-stage">
+            <button id="envelope-btn" class="envelope" type="button" aria-expanded="false" aria-controls="letter-paper">
+              <span class="envelope-back" aria-hidden="true"></span>
+              <span class="envelope-flap" aria-hidden="true"></span>
+              <span class="envelope-pocket" aria-hidden="true"></span>
+              <span class="envelope-front-label" id="envelope-front"></span>
+              <span class="wax-seal" aria-hidden="true">
+                <span class="seal-ring">N</span>
+              </span>
+            </button>
+            <p class="envelope-hint" id="envelope-hint"></p>
+          </div>
+
+          <!-- Papel de la carta (se revela al abrir el sobre) -->
+          <article id="letter-paper" class="letter-paper" hidden>
+            <div class="letter-inner">
+              <div class="letter-top-ornament" aria-hidden="true">🌻 · 🍁 · 🌻</div>
+              <p class="letter-date" id="letter-date"></p>
+              <h3 class="letter-salutation" id="letter-salutation"></h3>
+              <div class="letter-body" id="letter-paragraphs"></div>
+              <p class="letter-closing" id="letter-closing"></p>
+              <div class="letter-signature-block">
+                <span class="letter-signoff" id="letter-signoff"></span>
+                <span class="letter-signature" id="letter-signature"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Enlace a la Tarjeta Independiente -->
+        <div class="card-cta-box reveal">
+          <div class="card-cta-content">
+            <p class="eyebrow">Recuerdo para guardar o imprimir</p>
+            <h3>Tu tarjeta de cumpleaños</h3>
+            <p>Preparé una tarjeta especial que puedes descargar como imagen en tu celular o guardar lista para imprimir.</p>
+            <a href="tarjeta.html" class="primary-btn">
+              Abrir tu tarjeta de cumpleaños →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hecho con calma y cariño para Norelis · 5 de diciembre</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+:root {
+  --bg-desk: #221B29;
+  --parchment: #FAF5EC;
+  --ink: #27202A;
+  --ink-muted: #5A4F5D;
+  --crimson: #9E2A2B;
+  --brass: #B08D57;
+  --gold: #D69724;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at 50% 10%, #30263A 0%, #1B1522 65%, #120E18 100%);
+  color: #F7F1E5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Barra superior */
+.card-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem clamp(1rem, 3vw, 2rem);
+  background: rgba(22, 17, 29, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(242, 193, 78, 0.22);
+}
+
+.back-link {
+  color: #F3E6CE;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.back-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 193, 78, 0.25);
+  border-radius: 999px;
+  padding: 0.22rem;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: #D9CCBA;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mode-btn.active {
+  background: #FAF5EC;
+  color: var(--ink);
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.action-btn {
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.52rem 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #E8B145 0%, #C8881E 100%);
+  color: #1A131E;
+}
+
+.action-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FAF5EC;
+  border: 1px solid rgba(242, 193, 78, 0.35);
+}
+
+/* Espacio de trabajo */
+.card-workspace {
+  padding: clamp(1.5rem, 4vw, 3rem) 1rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-view {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-view.active {
+  display: flex;
+}
+
+/* =========================================================
+   MODO 1: POSTAL DIGITAL (Proporción 3:4)
+   ========================================================= */
+.postal-card {
+  position: relative;
+  width: min(540px, 100%);
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--parchment);
+  color: var(--ink);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.postal-bg,
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.postal-safe-area {
+  position: relative;
+  z-index: 2;
+  width: 66%;
+  height: 70%;
+  padding: 2.4cqw 2.4cqw;
+  text-align: center;
+  background: radial-gradient(circle, rgba(250, 245, 236, 0.94) 64%, rgba(250, 245, 236, 0.45) 100%);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-badge {
+  display: block;
+  font-size: clamp(0.5rem, 1.85cqw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 1.2cqw;
+}
+
+.postal-title,
+.cover-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.06;
+  margin: 0;
+  color: var(--ink);
+}
+
+.postal-title {
+  font-size: clamp(1.1rem, 6.2cqw, 2.1rem);
+}
+
+.postal-title em,
+.cover-title em {
+  display: block;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--crimson);
+  font-size: 1.2em;
+  margin-top: 0.4cqw;
+}
+
+.postal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8cqw;
+  color: var(--brass);
+  font-size: clamp(0.55rem, 2cqw, 0.72rem);
+  margin: 1.8cqw 0;
+}
+
+.postal-divider::before,
+.postal-divider::after {
+  content: "";
+  width: 8cqw;
+  height: 1px;
+  background: rgba(176, 141, 87, 0.55);
+}
+
+.postal-body p {
+  margin: 0 0 1.45cqw;
+  font-size: clamp(0.58rem, 2.55cqw, 0.86rem);
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.postal-body p:last-child {
+  margin-bottom: 0;
+}
+
+.postal-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.72rem, 3.1cqw, 1.06rem);
+  color: var(--crimson);
+  margin: 1.8cqw 0 1.2cqw;
+}
+
+.postal-signature,
+.inside-signature {
+  margin-top: 0.6cqw;
+}
+
+.sign-off {
+  display: block;
+  font-size: clamp(0.54rem, 2.15cqw, 0.74rem);
+  color: var(--ink-muted);
+}
+
+.sign-name {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 5.8cqw, 1.95rem);
+  color: var(--crimson);
+  line-height: 1.02;
+}
+
+/* =========================================================
+   MODO 2: TARJETA PLEGABLE (Hoja horizontal 2 paneles)
+   ========================================================= */
+.foldable-sheet {
+  position: relative;
+  width: min(1020px, 100%);
+  aspect-ratio: 11 / 8.5;
+  background: var(--parchment);
+  color: var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+.fold-panel {
+  position: relative;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fold-inside {
+  background: linear-gradient(180deg, #FCF8F0 0%, #F7EFE2 100%);
+}
+
+.inside-border {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  border-radius: 10px;
+  padding: clamp(1.1rem, 2.8vw, 2.2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.inside-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 0.7rem;
+}
+
+.inside-greeting {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+  font-weight: 600;
+  color: var(--crimson);
+  margin: 0 0 0.9rem;
+}
+
+.inside-body p {
+  margin: 0 0 0.75rem;
+  font-size: clamp(0.8rem, 1.5vw, 0.96rem);
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.inside-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: var(--crimson);
+  margin: 0.9rem 0 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(176, 141, 87, 0.32);
+}
+
+.inside-signature {
+  text-align: right;
+}
+
+.fold-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  border-left: 1.5px dashed rgba(176, 141, 87, 0.55);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.fold-crease span {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--parchment);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+.fold-cover {
+  overflow: hidden;
+}
+
+.cover-safe-area {
+  position: relative;
+  z-index: 2;
+  width: 64%;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  background: radial-gradient(circle, rgba(250, 245, 236, 0.92) 62%, rgba(250, 245, 236, 0.35) 100%);
+  border-radius: 12px;
+}
+
+.cover-title {
+  font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+}
+
+.cover-subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.92rem, 1.7vw, 1.14rem);
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.helper-note {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #D5C8B8;
+  max-width: 58ch;
+}
+
+.export-status {
+  min-height: 1.4em;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #F2C14E;
+}
+
+@media (max-width: 720px) {
+  .foldable-sheet {
+    aspect-ratio: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .fold-cover {
+    min-height: 430px;
+    order: -1;
+  }
+
+  .fold-crease {
+    display: none;
+  }
+
+  .card-toolbar {
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   REGLAS DE IMPRESIÓN LIMPIA (PDF / TARJETA FÍSICA)
+   ========================================================= */
+@page {
+  size: letter landscape;
+  margin: 0.35in;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: var(--ink) !important;
+    min-height: auto;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .card-workspace {
+    padding: 0 !important;
+  }
+
+  #view-postal {
+    display: none !important;
+  }
+
+  #view-foldable {
+    display: flex !important;
+    width: 100% !important;
+  }
+
+  .foldable-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    height: 7.7in !important;
+    aspect-ratio: auto !important;
+    grid-template-columns: 1fr 1fr !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: 1px solid rgba(176, 141, 87, 0.35);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .fold-cover {
+    order: 0 !important;
+    min-height: auto !important;
+  }
+
+  .fold-crease {
+    display: block !important;
+  }
+
+  .fold-crease span {
+    display: none !important;
+  }
+}
